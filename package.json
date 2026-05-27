@@ -1,0 +1,20 @@
+{
+  "name": "solid-wedge-workforce",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "api",
+    "mobile",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c green,cyan \"npm run dev -w api\" \"npm run dev -w web\"",
+    "dev:mobile": "npm run start -w mobile",
+    "build": "npm run build -w web",
+    "start": "npm run start -w api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

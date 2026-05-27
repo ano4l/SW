@@ -1,0 +1,26 @@
+node_modules/
+
+# Build output
+dist/
+web/dist/
+.vite/
+
+# Local runtime data
+api/data/
+*.log
+*.err.log
+
+# Expo local state
+.expo/
+mobile/.expo/
+
+# Local/generated workspace clutter
+skills/
+/app.json
+/tsconfig.json
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.env
+.env.*
