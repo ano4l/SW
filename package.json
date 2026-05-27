@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "workspaces": [
     "api",
     "mobile",
@@ -12,6 +15,7 @@
     "dev": "concurrently -n API,WEB -c green,cyan \"npm run dev -w api\" \"npm run dev -w web\"",
     "dev:mobile": "npm run start -w mobile",
     "build": "npm run build -w web",
+    "vercel-build": "npm run build",
     "start": "npm run start -w api"
   },
   "devDependencies": {

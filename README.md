@@ -48,6 +48,27 @@ $env:EXPO_PUBLIC_API_URL="http://YOUR-LAN-IP:4000/api"
 npm run dev:mobile
 ```
 
+## Deploy The Web App To Vercel
+
+The repo includes `vercel.json`, so Vercel can deploy the web dashboard and API from the repo root.
+
+Recommended Vercel project settings:
+
+```text
+Framework Preset: Other
+Build Command: npm run vercel-build
+Output Directory: web/dist
+Install Command: npm install
+Node.js Version: 22.x
+```
+
+Routes:
+
+- `/` serves the React web app.
+- `/api/*` is handled by the Express API through Vercel Functions.
+
+Important: the current API uses SQLite demo storage. On Vercel it writes to `/tmp`, which is temporary serverless storage. This is fine for a deployable demo, but production should move to a hosted database such as Neon Postgres, Supabase Postgres, or Vercel Postgres.
+
 ## What Is Built
 
 - Node/Express API

@@ -452,6 +452,10 @@ app.get('/api/audit-logs', (_req, res) => {
   ok(res, all(`SELECT * FROM audit_logs ORDER BY created_at DESC LIMIT 100`).map((log) => ({ ...log, details: parseJson(log.details, {}) })));
 });
 
-app.listen(port, () => {
-  console.log(`API running on http://localhost:${port}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(port, () => {
+    console.log(`API running on http://localhost:${port}`);
+  });
+}
+
+export default app;
